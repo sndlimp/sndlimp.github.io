@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ═══════════════════════════════════════════════════════════
+     SNDLimp — sndlimp.html · v1.5 · 15/12/2026
+     Base: v1.3 (cliente) · alterações desta versão:
+       - carrossel com 11 fotos descritas: 1,3,5,7,9,10,11,12,15,18,24
+       - geometria por orientação (retrato 9:16 / paisagem 16:9)
+       - srcset com variantes -240 e -400 de img/carrossel-opt/
+       - menu: breakpoint unificado em 760px (CSS e JS)
+       - removido CSS morto: .destaque, .muted, .card, .grid-2
+       - FAQ: telefone alinhado ao NAP do rodapé/schema
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- ═══════════ SEO ON-PAGE ═══════════ -->
+<title>Limpeza de Placas Solares no Vale do Sinos | SNDLimp</title>
+<meta name="description" content="Limpeza técnica de placas solares em Novo Hamburgo, Vale do Sinos e Vale do Taquari. Recupere a eficiência do seu sistema. Orçamento pelo WhatsApp.">
+<meta name="keywords" content="limpeza de placas solares, limpeza de painel solar, Novo Hamburgo, Vale do Sinos, Vale do Taquari, Rio Grande do Sul">
+<meta name="author" content="SNDLimp — Samuel &amp; Eduardo Sidegum">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="theme-color" content="#003baf">
+<meta name="protecao-copia" content="ativado">
+<link rel="canonical" href="https://sndlimp.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://sndlimp.com.br/">
+<link rel="alternate" hreflang="x-default" href="https://sndlimp.com.br/">
+
+<!-- ═══════════ GEO / SEO LOCAL ═══════════ -->
+<meta name="geo.region" content="BR-RS">
+<meta name="geo.placename" content="Novo Hamburgo, Vale do Sinos, Vale do Taquari, RS, Brasil">
+<meta name="geo.position" content="-29.4333;-51.4167">
+<meta name="ICBM" content="-29.4333, -51.4167">
+<meta name="DC.coverage" content="Vale do Sinos, Vale do Taquari, Rio Grande do Sul, Brasil">
+
+<!-- ═══════════ OPEN GRAPH ═══════════ -->
+<meta property="og:title" content="SNDLimp — Limpeza Técnica de Placas Solares">
+<meta property="og:description" content="Placa suja não gera energia. Limpeza técnica no Vale do Sinos e Vale do Taquari/RS.">
+<meta property="og:image" content="https://sndlimp.com.br/img/ogg_img_snd.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sndlimp.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SNDLimp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SNDLimp — Limpeza Técnica de Placas Solares">
+<meta name="twitter:description" content="Limpeza técnica de placas solares em Novo Hamburgo, Vale do Sinos e Vale do Taquari/RS.">
+<meta name="twitter:image" content="https://sndlimp.com.br/img/ogg_img_snd.webp">
+
+<!-- ═══════════ ÍCONES / PRELOAD / FONTES ═══════════ -->
+<link rel="icon" href="img/logosnd.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/logosnd.png">
+<link rel="preload" href="img/img_snd_1.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=optional"
+      onload="this.rel='stylesheet';this.removeAttribute('onload')">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=optional">
+</noscript>
+
+<!-- ═══════════ DADOS ESTRUTURADOS — ENTIDADES ═══════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://sndlimp.com.br/#business",
+      "name": "SNDLimp",
+      "alternateName": "SND Limpeza Técnica de Placas Solares",
+      "description": "Limpeza técnica profissional de placas solares e usinas fotovoltaicas no Vale do Sinos e Vale do Taquari/RS.",
+      "url": "https://sndlimp.com.br/",
+      "image": "https://sndlimp.com.br/img/logo_snd.webp",
+      "logo": "https://sndlimp.com.br/img/logo_snd.webp",
+      "telephone": "+55-51-9376-2367",
+      "priceRange": "$$",
+      "currenciesAccepted": "BRL",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Salgado Filho, 15",
+        "addressLocality": "Novo Hamburgo",
+        "addressRegion": "RS",
+        "postalCode": "93320-070",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Novo Hamburgo" },
+        { "@type": "City", "name": "São Leopoldo" },
+        { "@type": "City", "name": "Campo Bom" },
+        { "@type": "City", "name": "Sapiranga" },
+        { "@type": "City", "name": "Estância Velha" },
+        { "@type": "City", "name": "Portão" },
+        { "@type": "City", "name": "Gravataí" },
+        { "@type": "City", "name": "Dois Irmãos" },
+        { "@type": "City", "name": "Lajeado" },
+        { "@type": "City", "name": "Estrela" },
+        { "@type": "City", "name": "Teutônia" },
+        { "@type": "City", "name": "Encantado" },
+        { "@type": "City", "name": "Arroio do Meio" },
+        { "@type": "City", "name": "Taquari" },
+        { "@type": "City", "name": "Poço das Antas" }
+      ],
+      "sameAs": ["https://www.instagram.com/sndlimp/"]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sndlimp.com.br/#servico",
+      "name": "Limpeza Técnica de Placas Solares e Usinas Fotovoltaicas",
+      "serviceType": "Limpeza de painéis solares",
+      "description": "Diagnóstico de sujeira, lavagem com equipamento profissional, produtos biodegradáveis e relatório fotográfico de antes e depois.",
+      "provider": { "@id": "https://sndlimp.com.br/#business" },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Vale do Sinos" },
+        { "@type": "AdministrativeArea", "name": "Vale do Taquari" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sndlimp.com.br/#website",
+      "url": "https://sndlimp.com.br/",
+      "name": "SNDLimp",
+      "publisher": { "@id": "https://sndlimp.com.br/#business" },
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sndlimp.com.br/#webpage",
+      "url": "https://sndlimp.com.br/",
+      "name": "Limpeza de Placas Solares no Vale do Sinos | SNDLimp",
+      "isPartOf": { "@id": "https://sndlimp.com.br/#website" },
+      "about": { "@id": "https://sndlimp.com.br/#business" },
+      "inLanguage": "pt-BR",
+      "dateModified": "2026-12-15"
+    }
+  ]
+}
+</script>
+
+<!-- ═══════════ DADOS ESTRUTURADOS — FAQ (AEO) ═══════════ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Com que frequência a limpeza das placas solares deve ser feita?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não existe um intervalo único: depende de poeira, fuligem, chuva e proximidade de árvores ou estradas. Em áreas urbanas e industriais do Vale do Sinos e do Vale do Taquari, indicamos avaliação visual a cada 3 a 4 meses, com limpeza quando a sujeira estiver visível. Nossa referência de cálculo é uma perda estimada de 2,5% de captação por mês sem limpeza, limitada a 40%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A limpeza pode riscar ou danificar os módulos fotovoltaicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não, quando executada com técnica e material adequados. Usamos equipamento profissional, água e produtos biodegradáveis, sem esponjas abrasivas e sem produtos que ataquem o vidro antirreflexo. O procedimento também evita choque térmico, causa comum de trinca em limpezas caseiras feitas sob sol forte. O serviço é registrado em relatório fotográfico de antes e depois."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto custa a limpeza de placas solares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 9376-2367, com fotos do sistema e a localização, e retornamos com a proposta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quais cidades a SNDLimp atende?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Atendemos o Vale do Sinos e o Vale do Taquari, no Rio Grande do Sul: Novo Hamburgo, São Leopoldo, Campo Bom, Sapiranga, Estância Velha, Portão, Gravataí, Dois Irmãos, Lajeado, Estrela, Teutônia, Encantado, Arroio do Meio, Taquari e Poço das Antas. Outras cidades da região podem ser avaliadas conforme deslocamento."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ═══════════ VARIÁVEIS E RESET ═══════════ */
+:root{
+  --azul:#003baf;
+  --azul-escuro:#032056;
+  --branco:#fff;
+  --texto:#10233f;
+  --cinza:#eef3fb;
+  --linha:#cfdcf2;
+  --raio:24px;
+  --sombra:0 12px 36px rgba(3,32,86,.10);
+  --pad:clamp(16px,5vw,96px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:Montserrat,Arial,Helvetica,sans-serif;
+  color:var(--texto);
+  background:var(--branco);
+  line-height:1.55;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--azul)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ═══════════ BOTÕES ═══════════ */
+.btn{
+  display:inline-block;border:0;border-radius:999px;background:var(--azul);color:var(--branco);
+  padding:14px 24px;font:700 15px/1 Montserrat,Arial,sans-serif;text-decoration:none;
+  cursor:pointer;text-align:center;transition:background .18s ease,translate .18s ease;
+}
+.btn:hover{background:var(--azul-escuro);translate:0 -1px}
+.btn-claro{background:var(--branco);color:var(--azul)}
+.btn-claro:hover{background:var(--cinza);color:var(--azul-escuro)}
+.btn-ghost{
+  background:transparent;border:2px solid var(--linha);border-radius:999px;
+  width:48px;height:48px;font:800 18px/1 Montserrat,Arial,sans-serif;color:var(--azul);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-ghost:hover{border-color:var(--azul)}
+
+/* ═══════════ HEADER / MENU SUPERIOR ═══════════ */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+  min-height:52px;
+  padding:6px var(--pad);
+  background:var(--branco);
+  box-shadow:0 2px 18px rgba(3,32,86,.10);
+}
+.topbar-brand{display:flex;align-items:center;flex:0 0 auto;line-height:0}
+.topbar-brand img{width:auto;height:30px;max-width:46vw}
+.menu-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--cinza);border:0;border-radius:999px;
+  padding:8px 13px;
+  font:700 13px/1 Montserrat,Arial,sans-serif;
+  color:var(--azul-escuro);cursor:pointer;white-space:nowrap;
+}
+.menu-dropdown{position:static}
+.menu-lista{
+  position:absolute;top:100%;left:0;right:0;
+  list-style:none;margin:0;padding:6px var(--pad) 14px;
+  background:var(--branco);
+  box-shadow:0 14px 28px rgba(3,32,86,.14);
+  display:none;
+  max-height:70vh;overflow-y:auto;
+}
+.menu-lista.aberto{display:block}
+.menu-lista a{
+  display:block;padding:12px 2px;text-decoration:none;color:var(--texto);
+  font-weight:700;font-size:15px;border-bottom:1px solid var(--cinza);
+}
+.menu-lista a:hover{color:var(--azul)}
+.topbar .btn-cta{font-size:12px;padding:9px 13px;white-space:nowrap;line-height:1}
+.topbar .btn-cta .txt{display:none}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  min-height:72vh;
+  display:flex;align-items:center;
+  padding:clamp(48px,10vw,110px) var(--pad);
+  color:var(--branco);
+  background:
+    linear-gradient(90deg,rgba(3,32,86,.92) 0%,rgba(3,32,86,.62) 55%,rgba(3,32,86,.18) 100%),
+    url("img/img_snd_1.webp") center/cover no-repeat;
+}
+.hero-inner{max-width:820px}
+.hero h1{
+  font-size:clamp(34px,7vw,74px);
+  font-weight:800;margin:0 0 18px;
+}
+.hero h1 em{font-style:normal;color:#ffd75e}
+.hero-sub{
+  font-size:clamp(16px,2.4vw,24px);font-weight:600;margin:0 0 26px;max-width:44ch;
+}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ═══════════ SEÇÕES ═══════════ */
+.secao{padding:clamp(52px,8vw,96px) var(--pad)}
+.secao-alt{background:var(--cinza)}
+.eyebrow{
+  color:var(--azul);font-weight:800;text-transform:uppercase;
+  letter-spacing:.08em;font-size:13px;margin:0 0 10px;
+}
+.secao h2{font-size:clamp(26px,4.6vw,46px);margin:0 0 14px;color:var(--azul-escuro)}
+.lead{font-size:clamp(16px,2vw,19px);color:#3c5375;max-width:70ch;margin:0 0 26px;font-weight:500}
+
+/* ═══════════ CARROSSEL — RODA PARALAXE (11 itens) ═══════════
+   Aspectos nativos do conjunto: retrato 1:2,14 e paisagem 2,14:1.
+   Card 4:3 cortaria 70% do retrato; por isso altura uniforme (--h) e
+   largura por orientação, com crop residual de 17% nos dois casos.
+   Passo angular = 360/11 = 32,7°. Espaçamento entre cartas = 2πr/11.  */
+.roda-palco{
+  position:relative;height:220px;margin:10px 0 6px;
+  perspective:1400px;perspective-origin:50% 45%;
+  overflow:hidden;touch-action:pan-y;
+}
+.roda{
+  --giro:0deg;--r:290px;--h:128px;
+  position:absolute;top:50%;left:50%;width:0;height:0;
+  transform-style:preserve-3d;
+  transform:translateZ(calc(var(--r) * -1)) rotateY(var(--giro));
+}
+.roda-item{
+  position:absolute;top:50%;left:50%;
+  height:var(--h);
+  margin-top:calc(var(--h) * -0.5);
+  transform:rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r));
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+/* retrato 9:16 — largura = h × 0,5625 · margem = metade dessa largura */
+.roda-item.p{
+  width:calc(var(--h) * 0.5625);
+  margin-left:calc(var(--h) * -0.28125);
+}
+/* paisagem 16:9 — largura = h × 1,7778 */
+.roda-item.l{
+  width:calc(var(--h) * 1.7778);
+  margin-left:calc(var(--h) * -0.8889);
+}
+.roda-item img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  border-radius:12px;background:var(--cinza);
+  box-shadow:0 8px 20px rgba(3,32,86,.28);
+}
+.roda-controles{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.roda-dica{text-align:center;font-size:13px;font-weight:600;color:#52657f;margin:14px 0 0}
+
+/* ═══════════ ANTES / DEPOIS ═══════════ */
+.antes-depois{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0}
+.antes-depois figure{margin:0}
+.antes-depois img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  border-radius:var(--raio);box-shadow:var(--sombra);
+}
+.antes-depois figcaption{
+  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  margin-top:10px;color:var(--azul-escuro);
+}
+
+/* ═══════════ BENEFÍCIOS ═══════════ */
+.beneficios{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+.beneficio{background:var(--branco);border-radius:var(--raio);padding:24px;box-shadow:var(--sombra)}
+.beneficio .icon{font-size:26px;line-height:1}
+.beneficio h3{margin:10px 0 8px;font-size:19px;color:var(--azul-escuro)}
+.beneficio p{margin:0;font-size:15px;color:#52657f}
+
+/* ═══════════ FAQ ═══════════ */
+.faq{margin-top:22px;display:grid;gap:12px}
+.faq details{
+  background:var(--branco);border-radius:18px;padding:18px 22px;box-shadow:var(--sombra);
+}
+.faq summary{
+  cursor:pointer;font-weight:800;font-size:16px;color:var(--azul-escuro);
+  list-style:none;display:flex;justify-content:space-between;gap:14px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--azul)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:12px 0 0;font-size:15px;color:#3c5375}
+
+/* ═══════════ CTA / FOOTER ═══════════ */
+.cta{background:var(--azul);color:var(--branco);text-align:center;padding:clamp(48px,8vw,88px) var(--pad)}
+.cta h2{color:var(--branco);font-size:clamp(26px,4.6vw,46px);margin:0 0 14px}
+.cta p{font-size:17px;margin:0 0 24px;font-weight:600}
+.cta .btn{background:var(--branco);color:var(--azul)}
+.cta .btn:hover{background:var(--cinza)}
+.footer{background:var(--azul-escuro);color:var(--branco);padding:clamp(32px,5vw,64px) var(--pad)}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:26px;max-width:1180px;margin:0 auto}
+.footer img{width:170px;height:auto;margin-bottom:14px}
+.footer h3{font-size:17px;margin:0 0 10px}
+.footer p,.footer address{font-style:normal;font-size:15px;line-height:1.7;margin:0 0 6px;opacity:.95}
+.footer a{color:#ffd75e;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-base{
+  max-width:1180px;margin:26px auto 0;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.18);
+  font-size:13px;opacity:.85;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
+}
+.footer-legal{max-width:1180px;margin:12px auto 0;font-size:13px;line-height:1.6}
+.footer-legal a{color:#ffd75e;text-decoration:none}
+.footer-legal a:hover{text-decoration:underline}
+
+/* ═══════════ BREAKPOINTS ═══════════ */
+@media (min-width:480px){
+  .topbar .btn-cta .txt{display:inline}
+}
+@media (max-width:420px){
+  .roda-palco{height:180px}
+  .roda{--r:225px;--h:100px}
+}
+@media (min-width:760px){
+  .antes-depois{grid-template-columns:1fr 1fr;gap:24px}
+  .beneficios{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+  .hero{min-height:74vh}
+  .roda-palco{height:260px}
+  .roda{--r:360px;--h:150px}
+  .topbar{padding:10px var(--pad);min-height:64px}
+  .topbar-brand img{height:44px;max-width:none}
+  .menu-toggle{display:none}
+  .menu-lista{
+    position:static;display:flex;align-items:center;gap:6px;
+    padding:0;box-shadow:none;background:transparent;
+    max-height:none;overflow:visible;
+  }
+  .menu-lista.aberto{display:flex}
+  .menu-lista a{border:0;padding:10px 14px;border-radius:999px;font-size:14px}
+  .menu-lista a:hover{background:var(--cinza)}
+}
+@media (min-width:1024px){
+  .roda-palco{height:290px}
+  .roda{--r:420px;--h:170px}
+}
+
+/* ═══════════ ACESSIBILIDADE / MOVIMENTO ═══════════ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .btn:hover{translate:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════ MENU SUPERIOR ═══════════ -->
+<header class="topbar" role="banner" aria-label="Barra de navegação principal">
+  <a href="https://sndlimp.com.br/" class="topbar-brand" aria-label="Página inicial SNDLimp">
+    <img src="img/logo_snd.webp" alt="SNDLimp — Limpeza Técnica de Placas Solares" width="210" height="60">
+  </a>
+
+  <nav class="menu-dropdown" aria-label="Menu de navegação">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-lista" data-menu-toggle>☰ Menu</button>
+    <ul class="menu-lista" id="menu-lista" data-menu-lista>
+      <li><a href="https://sndlimp.com.br/">Início</a></li>
+      <li><a href="folder_comercial.html">Nossa Proposta</a></li>
+      <li><a href="#galeria">Galeria de Fotos</a></li>
+      <li><a href="economia.html">Simulador</a></li>
+    </ul>
+  </nav>
+
+  <a class="btn btn-cta"
+     href="https://wa.me/555193762367?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20placas%20solares."
+     target="_blank" rel="noopener" aria-label="Solicitar orçamento no WhatsApp">
+    💬<span class="txt"> Solicite Orçamento</span>
+  </a>
+</header>
+
+<main>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-inner">
+      <h1 id="hero-titulo">Você <em>instalou placas fotovoltaicas</em> para gerar energia e economizar, certo?</h1>
+      <p class="hero-sub">Poeira, fuligem e excrementos reduzem a captação. A SNDLimp devolve ao seu sistema o desempenho que ele já teve.</p>
+
+      <div class="hero-acoes">
+        <a class="btn btn-claro" href="economia.html" target="_blank" rel="noopener noreferrer">
+          📊 Estimar minha perda
+        </a>
+        <a class="btn"
+           href="https://wa.me/555193762367?text=Ol%C3%A1!%20Quero%20recuperar%20a%20efici%C3%AAncia%20das%20minhas%20placas."
+           target="_blank" rel="noopener">
+          💬 Falar com a SNDLimp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CARROSSEL — RODA PARALAXE ═══════════ -->
+  <section class="secao secao-alt" id="galeria" aria-labelledby="galeria-titulo">
+    <div class="wrap">
+      <p class="eyebrow">Antes e depois</p>
+      <h2 id="galeria-titulo">O que a limpeza técnica faz com o seu sistema</h2>
+      <p class="lead">Registros reais de serviços executados nas instalações residenciais e comerciais atendidas no Vale do Sinos, Vale do Taquari e região. Gire a roda para ver os detalhes.</p>
+
+      <div class="roda-palco" data-roda tabindex="0" role="group" aria-label="Carrossel de fotos de limpeza de placas solares. Use as setas para navegar.">
+        <div class="roda" data-roda-anel style="--n:11">
+
+          <figure class="roda-item p" style="--i:0">
+            <img src="img/carrossel-opt/carrossel_1-400.webp"
+                 srcset="img/carrossel-opt/carrossel_1-240.webp 240w, img/carrossel-opt/carrossel_1-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS — registro 1"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item p" style="--i:1">
+            <img src="img/carrossel-opt/carrossel_3-400.webp"
+                 srcset="img/carrossel-opt/carrossel_3-240.webp 240w, img/carrossel-opt/carrossel_3-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS — registro 3"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item l" style="--i:2">
+            <img src="img/carrossel-opt/carrossel_5-400.webp"
+                 srcset="img/carrossel-opt/carrossel_5-240.webp 240w, img/carrossel-opt/carrossel_5-400.webp 400w"
+                 sizes="(min-width:1024px) 302px,(min-width:760px) 267px,178px"
+                 alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS — registro 5"
+                 width="228" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item p" style="--i:3">
+            <img src="img/carrossel-opt/carrossel_7-400.webp"
+                 srcset="img/carrossel-opt/carrossel_7-240.webp 240w, img/carrossel-opt/carrossel_7-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS — registro 7"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item p" style="--i:4">
+            <img src="img/carrossel-opt/carrossel_9-400.webp"
+                 srcset="img/carrossel-opt/carrossel_9-240.webp 240w, img/carrossel-opt/carrossel_9-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação residencial em Gravataí/RS — registro 9"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item p" style="--i:5">
+            <img src="img/carrossel-opt/carrossel_10-400.webp"
+                 srcset="img/carrossel-opt/carrossel_10-240.webp 240w, img/carrossel-opt/carrossel_10-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS — registro 10"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item p" style="--i:6">
+            <img src="img/carrossel-opt/carrossel_11-400.webp"
+                 srcset="img/carrossel-opt/carrossel_11-240.webp 240w, img/carrossel-opt/carrossel_11-400.webp 400w"
+                 sizes="(min-width:1024px) 96px,(min-width:760px) 84px,56px"
+                 alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS — registro 11"
+                 width="72" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item l" style="--i:7">
+            <img src="img/carrossel-opt/carrossel_12-400.webp"
+                 srcset="img/carrossel-opt/carrossel_12-240.webp 240w, img/carrossel-opt/carrossel_12-400.webp 400w"
+                 sizes="(min-width:1024px) 302px,(min-width:760px) 267px,178px"
+                 alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS — registro 12"
+                 width="228" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item l" style="--i:8">
+            <img src="img/carrossel-opt/carrossel_15-400.webp"
+                 srcset="img/carrossel-opt/carrossel_15-240.webp 240w, img/carrossel-opt/carrossel_15-400.webp 400w"
+                 sizes="(min-width:1024px) 302px,(min-width:760px) 267px,178px"
+                 alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS — registro 15"
+                 width="228" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item l" style="--i:9">
+            <img src="img/carrossel-opt/carrossel_18-400.webp"
+                 srcset="img/carrossel-opt/carrossel_18-240.webp 240w, img/carrossel-opt/carrossel_18-400.webp 400w"
+                 sizes="(min-width:1024px) 302px,(min-width:760px) 267px,178px"
+                 alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS — registro 18"
+                 width="228" height="128" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="roda-item l" style="--i:10">
+            <img src="img/carrossel-opt/carrossel_24-400.webp"
+                 srcset="img/carrossel-opt/carrossel_24-240.webp 240w, img/carrossel-opt/carrossel_24-400.webp 400w"
+                 sizes="(min-width:1024px) 302px,(min-width:760px) 267px,178px"
+                 alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS — registro 24"
+                 width="228" height="128" loading="lazy" decoding="async">
+          </figure>
+
+        </div>
+      </div>
+
+      <div class="roda-controles">
+        <button class="btn-ghost" type="button" data-roda-prev aria-label="Imagem anterior">←</button>
+        <button class="btn-ghost" type="button" data-roda-next aria-label="Próxima imagem">→</button>
+      </div>
+      <p class="roda-dica">Arraste para os lados, use as setas do teclado ou os botões.</p>
+
+      <p style="text-align:center;margin-top:26px">
+        <a class="btn" href="galeria.html">📸 Ver a galeria completa</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ A SNDLIMP ENTRA AQUI ═══════════ -->
+  <section class="secao secao-alt" aria-labelledby="solucao-titulo">
+    <div class="wrap">
+      <p class="eyebrow">A solução</p>
+      <h2 id="solucao-titulo">✅ A SNDLimp entra aqui</h2>
+      <p class="lead">Equipamento profissional, produtos biodegradáveis e técnica que <strong>não risca, não mancha e não danifica</strong> o vidro antirreflexo dos módulos. Limpeza feita por quem entende de geração.</p>
+
+      <div class="antes-depois">
+        <figure>
+          <a href="img/servico1.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir a imagem de antes da limpeza em tamanho original">
+            <img src="img/servico1.webp" alt="Placas solares antes da limpeza, com acúmulo de sujeira" loading="lazy" decoding="async">
+          </a>
+          <figcaption>🔴 Antes — placas com acúmulo de sujeira</figcaption>
+        </figure>
+        <figure>
+          <a href="img/servico5.webp" target="_blank" rel="noopener noreferrer" aria-label="Abrir a imagem de depois da limpeza em tamanho original">
+            <img src="img/servico5.webp" alt="Placas solares depois da limpeza, com eficiência restaurada" loading="lazy" decoding="async">
+          </a>
+          <figcaption>🟢 Depois — eficiência restaurada</figcaption>
+        </figure>
+      </div>
+
+      <p style="text-align:center;font-weight:700;color:var(--azul);margin:6px 0 22px">Resultado: eficiência restaurada em até 98% logo após a limpeza.</p>
+
+      <p style="text-align:center">
+        <a class="btn"
+           href="https://wa.me/555193762367?text=Ol%C3%A1!%20Quero%20agendar%20uma%20limpeza%20das%20minhas%20placas."
+           target="_blank" rel="noopener">📅 Agendar limpeza</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ POR QUE A SNDLIMP ═══════════ -->
+  <section class="secao" aria-labelledby="porque-titulo">
+    <div class="wrap">
+      <h2 id="porque-titulo">Por que a <em>SNDLimp</em>?</h2>
+      <div class="beneficios">
+        <div class="beneficio">
+          <span class="icon" aria-hidden="true">🧼</span>
+          <h3>Sem abrasivos</h3>
+          <p>Nada de esponjas ásperas ou produtos caseiros. Cuidamos do seu investimento.</p>
+        </div>
+        <div class="beneficio">
+          <span class="icon" aria-hidden="true">📊</span>
+          <h3>Relatório fotográfico</h3>
+          <p>Antes e depois documentados, para você ter certeza do serviço executado.</p>
+        </div>
+        <div class="beneficio">
+          <span class="icon" aria-hidden="true">⏱️</span>
+          <h3>Rápido e sem bagunça</h3>
+          <p>Em poucas horas o sistema volta a produzir no máximo, sem transtorno na rotina.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FAQ (AEO) ═══════════ -->
+  <section class="secao secao-alt" aria-labelledby="faq-titulo">
+    <div class="wrap">
+      <p class="eyebrow">Dúvidas frequentes</p>
+      <h2 id="faq-titulo">Perguntas sobre limpeza de placas solares</h2>
+
+      <div class="faq">
+        <details>
+          <summary>Com que frequência a limpeza das placas solares deve ser feita?</summary>
+          <p>Não existe um intervalo único: depende de poeira, fuligem, chuva e proximidade de árvores ou estradas. Em áreas urbanas e industriais do Vale do Sinos e do Vale do Taquari, indicamos avaliação visual a cada 3 a 4 meses, com limpeza quando a sujeira estiver visível. Nossa referência de cálculo é uma perda estimada de 2,5% de captação por mês sem limpeza, limitada a 40%.</p>
+        </details>
+        <details>
+          <summary>A limpeza pode riscar ou danificar os módulos fotovoltaicos?</summary>
+          <p>Não, quando executada com técnica e material adequados. Usamos equipamento profissional, água e produtos biodegradáveis, sem esponjas abrasivas e sem produtos que ataquem o vidro antirreflexo. O procedimento também evita choque térmico, causa comum de trinca em limpezas caseiras feitas sob sol forte. O serviço é registrado em relatório fotográfico de antes e depois.</p>
+        </details>
+        <details>
+          <summary>Quanto custa a limpeza de placas solares?</summary>
+          <p>O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 9376-2367, com fotos do sistema e a localização, e retornamos com a proposta.</p>
+        </details>
+        <details>
+          <summary>Quais cidades a SNDLimp atende?</summary>
+          <p>Atendemos o Vale do Sinos e o Vale do Taquari, no Rio Grande do Sul: Novo Hamburgo, São Leopoldo, Campo Bom, Sapiranga, Estância Velha, Portão, Gravataí, Dois Irmãos, Lajeado, Estrela, Teutônia, Encantado, Arroio do Meio, Taquari e Poço das Antas. Outras cidades da região podem ser avaliadas conforme deslocamento.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA FINAL ═══════════ -->
+  <section class="cta">
+    <h2>Energia limpa começa com placas limpas.</h2>
+    <p>Peça seu orçamento com a SNDLimp.</p>
+    <a class="btn" href="https://wa.me/555193762367?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20placas%20solares."
+       target="_blank" rel="noopener">💬 Solicitar orçamento</a>
+    <p style="margin-top:18px">
+      <a class="btn" style="background:transparent;color:#ffd75e;border:2px solid rgba(255,215,94,.55)"
+         href="https://www.instagram.com/sndlimp/" target="_blank" rel="noopener">@sndlimp no Instagram</a>
+    </p>
+  </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <img src="img/logo_snd.webp" alt="SNDLimp" width="170" height="48" loading="lazy" decoding="async">
+      <h3>Limpeza Especializada em Placas Solares</h3>
+      <p>Atendimento no Vale do Sinos e Vale do Taquari/RS.</p>
+    </div>
+
+    <div>
+      <h3>Contato</h3>
+      <p>📞 <a href="tel:+555193762367">(51) 9376-2367</a></p>
+      <p>🟢 <a href="https://wa.me/555193762367?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20placas%20solares." target="_blank" rel="noopener">WhatsApp — Solicitar orçamento</a></p>
+      <p>📸 <a href="https://www.instagram.com/sndlimp/" target="_blank" rel="noopener">@sndlimp</a></p>
+    </div>
+
+    <div>
+      <h3>Atendimento</h3>
+      <address>
+        Rua Salgado Filho, 15<br>
+        Novo Hamburgo — RS<br>
+        CEP 93320-070<br>
+        Vale do Sinos e Vale do Taquari
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-base">
+    <span>&copy; 2026 SNDLimp — Todos os direitos reservados.</span>
+    <span><a href="https://sndlimp.com.br/blog/">📖 Blog técnico</a></span>
+  </div>
+
+  <!-- E-E-A-T / LGPD — link estático, rastreável sem JS -->
+  <p class="footer-legal">
+    <a href="https://sndlimp.com.br/privacidade.html">Política de Privacidade e Tratamento de Dados (LGPD)</a>
+  </p>
+</footer>
+
+<script>
+/* ═══════════ MENU SUPERIOR (mobile) — breakpoint 760px, igual ao CSS ═══════════ */
+(function(){
+  var btn = document.querySelector('[data-menu-toggle]');
+  var lista = document.querySelector('[data-menu-lista]');
+  if(!btn || !lista) return;
+
+  var mobile = window.matchMedia('(max-width:759px)');
+
+  function fechar(){
+    lista.classList.remove('aberto');
+    btn.setAttribute('aria-expanded','false');
+  }
+
+  fechar();
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var aberto = lista.classList.toggle('aberto');
+    btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  });
+
+  lista.addEventListener('click', function(e){
+    if(e.target.closest('a') && mobile.matches) fechar();
+  });
+
+  document.addEventListener('click', function(e){
+    if(!lista.classList.contains('aberto')) return;
+    if(e.target.closest('[data-menu-toggle]')) return;
+    if(e.target.closest('[data-menu-lista]')) return;
+    fechar();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lista.classList.contains('aberto')){
+      fechar(); btn.focus();
+    }
+  });
+
+  window.addEventListener('pageshow', fechar);
+
+  function aoMudar(){ fechar(); }
+  if(mobile.addEventListener) mobile.addEventListener('change', aoMudar);
+  else if(mobile.addListener) mobile.addListener(aoMudar);
+})();
+
+/* ═══════════ CARROSSEL — GIRO DA RODA (paralaxe de profundidade) ═══════════ */
+(function(){
+  var palco = document.querySelector('[data-roda]');
+  if(!palco) return;
+
+  var anel  = palco.querySelector('[data-roda-anel]');
+  var itens = anel ? anel.querySelectorAll('.roda-item') : [];
+  var btnPrev = document.querySelector('[data-roda-prev]');
+  var btnNext = document.querySelector('[data-roda-next]');
+  if(!anel || !itens.length) return;
+
+  var n = itens.length;
+  var passo = 360 / n;
+  var giro = 0;
+  var auto = true;
+  var reducao = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var timer = null;
+  var visivel = false;
+
+  function aplicar(){
+    anel.style.setProperty('--giro', giro.toFixed(2) + 'deg');
+  }
+
+  function iniciarAuto(){
+    if(timer || !auto || reducao.matches || !visivel || document.hidden) return;
+    timer = setInterval(function(){
+      giro -= 0.14;
+      aplicar();
+    }, 60);
+  }
+
+  function pararAuto(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+
+  function girar(dir){
+    auto = false;
+    pararAuto();
+    giro += dir * passo;
+    aplicar();
+  }
+
+  if(btnPrev) btnPrev.addEventListener('click', function(){ girar(1); });
+  if(btnNext) btnNext.addEventListener('click', function(){ girar(-1); });
+
+  palco.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); girar(1); }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); girar(-1); }
+  });
+
+  var x0 = null, arrastando = false;
+  palco.addEventListener('pointerdown', function(e){
+    x0 = e.clientX;
+    arrastando = true;
+    if(palco.setPointerCapture) palco.setPointerCapture(e.pointerId);
+  });
+  palco.addEventListener('pointermove', function(e){
+    if(!arrastando || x0 === null) return;
+    var dx = e.clientX - x0;
+    if(Math.abs(dx) > 40){
+      girar(dx > 0 ? 1 : -1);
+      x0 = e.clientX;
+    }
+  });
+  function soltar(){ x0 = null; arrastando = false; }
+  palco.addEventListener('pointerup', soltar);
+  palco.addEventListener('pointercancel', soltar);
+  palco.addEventListener('pointerleave', soltar);
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entradas){
+      visivel = entradas[0].isIntersecting;
+      if(visivel){ iniciarAuto(); } else { pararAuto(); }
+    }, { threshold: 0.25 }).observe(palco);
+  } else {
+    visivel = true;
+    iniciarAuto();
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ pararAuto(); } else { iniciarAuto(); }
+  });
+
+  if(reducao.addEventListener){
+    reducao.addEventListener('change', function(){
+      if(reducao.matches){ pararAuto(); } else { iniciarAuto(); }
+    });
+  }
+
+  aplicar();
+})();
+</script>
+
+<!-- ═══════════ BLOCOS DINÂMICOS: cookies, GA4/GTM, proteção, política ═══════════ -->
+<script src="https://sndlimp.com.br/scripts/bloco-incluir.js" defer></script>
+
+</body>
+</html>
