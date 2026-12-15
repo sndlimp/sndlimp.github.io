@@ -243,34 +243,39 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 /* ═══════════ HEADER / MENU SUPERIOR ═══════════ */
 .topbar{
   position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+  min-height:52px;
+  padding:6px var(--pad);
   background:var(--branco);
   box-shadow:0 2px 18px rgba(3,32,86,.10);
 }
-.topbar-brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
-.topbar-brand img{width:clamp(110px,34vw,210px);height:auto}
+.topbar-brand{display:flex;align-items:center;flex:0 0 auto;line-height:0}
+/* altura fixa + largura automática: o logo não infla a barra */
+.topbar-brand img{width:auto;height:30px;max-width:46vw}
 .menu-toggle{
-  display:inline-flex;align-items:center;gap:8px;
+  display:inline-flex;align-items:center;gap:6px;
   background:var(--cinza);border:0;border-radius:999px;
-  padding:11px 14px;font:700 14px Montserrat,Arial,sans-serif;color:var(--azul-escuro);
-  cursor:pointer;white-space:nowrap;
+  padding:8px 13px;
+  font:700 13px/1 Montserrat,Arial,sans-serif;
+  color:var(--azul-escuro);cursor:pointer;white-space:nowrap;
 }
-/* mobile: painel ancora no header (topbar é sticky = positioned) */
 .menu-dropdown{position:static}
 .menu-lista{
   position:absolute;top:100%;left:0;right:0;
-  list-style:none;margin:0;padding:8px var(--pad) 16px;
-  background:var(--branco);box-shadow:0 14px 28px rgba(3,32,86,.14);
-  display:none;max-height:70vh;overflow-y:auto;
+  list-style:none;margin:0;padding:6px var(--pad) 14px;
+  background:var(--branco);
+  box-shadow:0 14px 28px rgba(3,32,86,.14);
+  display:none;                      /* estado único: fechado */
+  max-height:70vh;overflow-y:auto;
 }
-.menu-lista.aberto{display:block}
+.menu-lista.aberto{display:block}     /* aplicado apenas pelo JS */
 .menu-lista a{
-  display:block;padding:13px 4px;text-decoration:none;color:var(--texto);
+  display:block;padding:12px 2px;text-decoration:none;color:var(--texto);
   font-weight:700;font-size:15px;border-bottom:1px solid var(--cinza);
 }
 .menu-lista a:hover{color:var(--azul)}
-.topbar .btn-cta{font-size:13px;padding:11px 16px;white-space:nowrap}
+.topbar .btn-cta{font-size:12px;padding:9px 13px;white-space:nowrap;line-height:1}
 .topbar .btn-cta .txt{display:none}
 
 /* ═══════════ HERO — LCP com <img> responsiva ═══════════ */
@@ -404,11 +409,15 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   .hero{min-height:74vh}
   .roda-palco{height:380px}
   .roda{--r:440px;--iw:220px;--ih:165px}
+  .topbar{padding:10px var(--pad);min-height:64px}
+  .topbar-brand img{height:44px;max-width:none}
   .menu-toggle{display:none}
   .menu-lista{
     position:static;display:flex;align-items:center;gap:6px;
-    padding:0;box-shadow:none;background:transparent;max-height:none;overflow:visible;
+    padding:0;box-shadow:none;background:transparent;
+    max-height:none;overflow:visible;
   }
+  .menu-lista.aberto{display:flex}
   .menu-lista a{border:0;padding:10px 14px;border-radius:999px;font-size:14px}
   .menu-lista a:hover{background:var(--cinza)}
 }
@@ -670,32 +679,58 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 
 <script>
 /* ═══════════ MENU SUPERIOR (mobile) ═══════════ */
+/* ═══════════ MENU SUPERIOR (mobile) ═══════════ */
 (function(){
   var btn = document.querySelector('[data-menu-toggle]');
   var lista = document.querySelector('[data-menu-lista]');
   if(!btn || !lista) return;
 
-  btn.addEventListener('click', function(){
+  var desktop = window.matchMedia('(min-width:860px)');
+
+  function fechar(){
+    lista.classList.remove('aberto');
+    btn.setAttribute('aria-expanded','false');
+  }
+
+  /* estado inicial forçado: elimina resíduo de bfcache/recarga/HTML editado */
+  fechar();
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
     var aberto = lista.classList.toggle('aberto');
     btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
   });
 
   lista.addEventListener('click', function(e){
-    if(e.target.closest('a') && window.matchMedia('(max-width:759px)').matches){
-      lista.classList.remove('aberto');
-      btn.setAttribute('aria-expanded','false');
-    }
+    if(e.target.closest('a')) fechar();
+  });
+
+  /* clique fora fecha */
+  document.addEventListener('click', function(e){
+    if(!lista.classList.contains('aberto')) return;
+    if(e.target.closest('[data-menu-toggle]')) return;
+    if(e.target.closest('[data-menu-lista]')) return;
+    fechar();
   });
 
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && lista.classList.contains('aberto')){
-      lista.classList.remove('aberto');
-      btn.setAttribute('aria-expanded','false');
-      btn.focus();
+      fechar(); btn.focus();
     }
   });
-})();
 
+  /* botão Voltar do navegador (bfcache) restaura a classe aberta — fecha */
+  window.addEventListener('pageshow', fechar);
+
+  /* rotação/redimensionamento: fecha ao cruzar o breakpoint */
+  function aoMudar(){ fechar(); }
+  if(desktop.addEventListener) desktop.addEventListener('change', aoMudar);
+  else if(desktop.addListener) desktop.addListener(aoMudar);
+
+  window.addEventListener('resize', function(){
+    if(desktop.matches) fechar();
+  }, {passive:true});
+})();
 /* ═══════════ CARROSSEL — GIRO DA RODA (paralaxe de profundidade) ═══════════ */
 (function(){
   var palco = document.querySelector('[data-roda]');
