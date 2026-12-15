@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- ═══════════════════════════════════════════════════════════
+     SNDLimp — sndlimp.html · v1.3 · 15/12/2026
+     Base: versão alterada pelo cliente + correções PageSpeed mobile
+     ═══════════════════════════════════════════════════════════ -->
+
 <!-- ═══════════ SEO ON-PAGE ═══════════ -->
 <title>Limpeza de Placas Solares no Vale do Sinos | SNDLimp</title>
 <meta name="description" content="Limpeza técnica de placas solares em Novo Hamburgo, Vale do Sinos e Vale do Taquari. Recupere a eficiência do seu sistema. Orçamento pelo WhatsApp.">
@@ -13,6 +18,8 @@
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#003baf">
+<!-- ativa o bloco de proteção carregado por bloco-incluir.js -->
+<meta name="protecao-copia" content="ativado">
 <link rel="canonical" href="https://sndlimp.com.br/">
 <link rel="alternate" hreflang="pt-BR" href="https://sndlimp.com.br/">
 <link rel="alternate" hreflang="x-default" href="https://sndlimp.com.br/">
@@ -40,13 +47,35 @@
 <meta name="twitter:description" content="Limpeza técnica de placas solares em Novo Hamburgo, Vale do Sinos e Vale do Taquari/RS.">
 <meta name="twitter:image" content="https://sndlimp.com.br/img/ogg_img_snd.webp">
 
-<!-- ═══════════ ÍCONES / PRELOAD / FONTES ═══════════ -->
+<!-- ═══════════ ÍCONES / PRELOAD ═══════════ -->
 <link rel="icon" href="img/logosnd.ico" sizes="any">
 <link rel="apple-touch-icon" href="img/logosnd.png">
 <link rel="preload" href="img/img_snd_1.webp" as="image" type="image/webp" fetchpriority="high">
+
+<!-- ═══════════ FONTES — NÃO BLOQUEANTE (PageSpeed: -720 ms) ═══════════
+     display=optional: usa Montserrat se chegar antes da 1ª pintura; caso
+     contrário, mantém a fallback pelo resto do carregamento. Elimina o
+     swap tardio que gerava CLS 0,157 no H1 do hero.
+     → Evolução definitiva: self-host do woff2 (ver bloco comentado abaixo). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=optional"
+      onload="this.rel='stylesheet';this.removeAttribute('onload')">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=optional">
+</noscript>
+<!--
+  SELF-HOST (recomendado — remove 100% do bloqueio e do CLS de fonte):
+  1. mkdir -p assets/fonts
+  2. Baixe Montserrat variável: https://github.com/google/fonts/tree/main/ofl/montserrat
+  3. pyftsubset Montserrat-Variable.woff2 --text-file=<(grep -o '[^<>]*' sndlimp.html) \
+       --flavor=woff2 --output-file=assets/fonts/montserrat-subset.woff2
+  4. Substitua o bloco acima por:
+     <link rel="preload" href="assets/fonts/montserrat-subset.woff2" as="font" type="font/woff2" crossorigin>
+     @font-face{font-family:Montserrat;src:url("assets/fonts/montserrat-subset.woff2") format("woff2");
+                font-weight:400 800;font-display:swap}
+-->
 
 <!-- ═══════════ DADOS ESTRUTURADOS — ENTIDADES ═══════════ -->
 <script type="application/ld+json">
@@ -62,7 +91,7 @@
       "url": "https://sndlimp.com.br/",
       "image": "https://sndlimp.com.br/img/logo_snd.webp",
       "logo": "https://sndlimp.com.br/img/logo_snd.webp",
-      "telephone": "+55-51-99603-3200",
+      "telephone": "+55-51-9376-2367",
       "priceRange": "$$",
       "currenciesAccepted": "BRL",
       "address": {
@@ -118,7 +147,7 @@
       "isPartOf": { "@id": "https://sndlimp.com.br/#website" },
       "about": { "@id": "https://sndlimp.com.br/#business" },
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-14"
+      "dateModified": "2026-12-15"
     }
   ]
 }
@@ -151,7 +180,7 @@
       "name": "Quanto custa a limpeza de placas solares?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 99603-3200, com fotos do sistema e a localização, e retornamos com a proposta."
+        "text": "O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 9376-2367, com fotos do sistema e a localização, e retornamos com a proposta."
       }
     },
     {
@@ -177,7 +206,7 @@
   --linha:#cfdcf2;
   --raio:24px;
   --sombra:0 12px 36px rgba(3,32,86,.10);
-  --pad:clamp(20px,6vw,96px);
+  --pad:clamp(16px,5vw,96px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -193,10 +222,6 @@ img{max-width:100%;display:block}
 a{color:var(--azul)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
-.sr-only{
-  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
-}
 .wrap{max-width:1180px;margin:0 auto}
 
 /* ═══════════ BOTÕES ═══════════ */
@@ -218,23 +243,26 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 /* ═══════════ HEADER / MENU SUPERIOR ═══════════ */
 .topbar{
   position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:12px var(--pad);
-  background:rgba(255,255,255,.97);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px var(--pad);
+  background:var(--branco);
   box-shadow:0 2px 18px rgba(3,32,86,.10);
 }
 .topbar-brand{display:flex;align-items:center;text-decoration:none;flex:0 0 auto}
-.topbar-brand img{width:min(210px,48vw);height:auto}
+.topbar-brand img{width:clamp(110px,34vw,210px);height:auto}
 .menu-toggle{
   display:inline-flex;align-items:center;gap:8px;
   background:var(--cinza);border:0;border-radius:999px;
-  padding:11px 16px;font:700 14px Montserrat,Arial,sans-serif;color:var(--azul-escuro);cursor:pointer;
+  padding:11px 14px;font:700 14px Montserrat,Arial,sans-serif;color:var(--azul-escuro);
+  cursor:pointer;white-space:nowrap;
 }
+/* mobile: painel ancora no header (topbar é sticky = positioned) */
+.menu-dropdown{position:static}
 .menu-lista{
   position:absolute;top:100%;left:0;right:0;
-  list-style:none;margin:0;padding:10px var(--pad) 18px;
+  list-style:none;margin:0;padding:8px var(--pad) 16px;
   background:var(--branco);box-shadow:0 14px 28px rgba(3,32,86,.14);
-  display:none;
+  display:none;max-height:70vh;overflow-y:auto;
 }
 .menu-lista.aberto{display:block}
 .menu-lista a{
@@ -242,90 +270,69 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   font-weight:700;font-size:15px;border-bottom:1px solid var(--cinza);
 }
 .menu-lista a:hover{color:var(--azul)}
-.menu-dropdown{position:relative}
-.topbar .btn-cta{font-size:13px;padding:12px 18px;white-space:nowrap}
+.topbar .btn-cta{font-size:13px;padding:11px 16px;white-space:nowrap}
+.topbar .btn-cta .txt{display:none}
 
-/* ═══════════ HERO ═══════════ */
+/* ═══════════ HERO — LCP com <img> responsiva ═══════════ */
 .hero{
-  min-height:72vh;
+  position:relative;isolation:isolate;
   display:flex;align-items:center;
-  padding:clamp(48px,10vw,110px) var(--pad);
+  min-height:68vh;
+  padding:clamp(44px,9vw,110px) var(--pad);
   color:var(--branco);
-  background:
-    linear-gradient(90deg,rgba(3,32,86,.92) 0%,rgba(3,32,86,.62) 55%,rgba(3,32,86,.18) 100%),
-    url("img/img_snd_1.webp") center/cover no-repeat;
+  background:var(--azul-escuro);
+  overflow:hidden;
 }
-.hero-inner{max-width:820px}
-.hero h1{
-  font-size:clamp(34px,7vw,74px);
-  font-weight:800;margin:0 0 18px;
+.hero-bg{
+  position:absolute;inset:0;z-index:-2;
+  width:100%;height:100%;object-fit:cover;
 }
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(3,32,86,.95) 0%,rgba(3,32,86,.70) 52%,rgba(3,32,86,.25) 100%);
+}
+.hero-inner{max-width:820px;position:relative}
+.hero h1{font-size:clamp(30px,6.6vw,74px);font-weight:800;margin:0 0 16px}
 .hero h1 em{font-style:normal;color:#ffd75e}
-.hero-sub{
-  font-size:clamp(16px,2.4vw,24px);font-weight:600;margin:0 0 26px;max-width:44ch;
-}
-.destaque{
-  display:flex;flex-direction:column;gap:4px;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.28);
-  border-radius:18px;padding:16px 20px;max-width:430px;margin:0 0 28px;
-}
-.destaque .valor{font-size:clamp(22px,4vw,30px);font-weight:800;color:#ffd75e}
-.destaque .label{font-size:14px;font-weight:600;line-height:1.45}
+.hero-sub{font-size:clamp(15px,2.2vw,24px);font-weight:600;margin:0 0 26px;max-width:44ch}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ═══════════ SEÇÕES ═══════════ */
-.secao{padding:clamp(52px,8vw,96px) var(--pad)}
+.secao{padding:clamp(48px,7vw,96px) var(--pad)}
 .secao-alt{background:var(--cinza)}
 .eyebrow{
   color:var(--azul);font-weight:800;text-transform:uppercase;
   letter-spacing:.08em;font-size:13px;margin:0 0 10px;
 }
-.secao h2{font-size:clamp(26px,4.6vw,46px);margin:0 0 14px;color:var(--azul-escuro)}
-.lead{font-size:clamp(16px,2vw,19px);color:#3c5375;max-width:70ch;margin:0 0 26px;font-weight:500}
-.muted{color:#52657f}
-.card{background:var(--branco);border-radius:var(--raio);padding:clamp(20px,3vw,32px);box-shadow:var(--sombra)}
-.grid-2{display:grid;grid-template-columns:1fr;gap:22px}
+.secao h2{font-size:clamp(24px,4.4vw,46px);margin:0 0 14px;color:var(--azul-escuro)}
+.lead{font-size:clamp(15px,1.9vw,19px);color:#3c5375;max-width:70ch;margin:0 0 26px;font-weight:600}
 
 /* ═══════════ CARROSSEL — RODA PARALAXE ═══════════ */
 .roda-palco{
-  position:relative;
-  height:300px;
-  margin:10px 0 6px;
-  perspective:1300px;
-  perspective-origin:50% 45%;
-  overflow:hidden;
-  touch-action:pan-y;
+  position:relative;height:290px;margin:10px 0 6px;
+  perspective:1200px;perspective-origin:50% 45%;
+  overflow:hidden;touch-action:pan-y;
 }
 .roda{
-  --giro:0deg;
-  --r:300px;
-  --iw:148px;
-  --ih:111px;
-  position:absolute;top:50%;left:50%;
-  width:0;height:0;
+  --giro:0deg;--r:290px;--iw:142px;--ih:107px;
+  position:absolute;top:50%;left:50%;width:0;height:0;
   transform-style:preserve-3d;
   transform:translateZ(calc(var(--r) * -1)) rotateY(var(--giro));
-  will-change:transform;
 }
 .roda-item{
   position:absolute;top:0;left:0;
   width:var(--iw);height:var(--ih);
   margin:calc(var(--ih) / -2) 0 0 calc(var(--iw) / -2);
   transform:rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r));
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .roda-item img{
   width:100%;height:100%;object-fit:cover;
-  border-radius:14px;
-  box-shadow:0 10px 26px rgba(3,32,86,.30);
-  background:var(--cinza);
+  border-radius:14px;background:var(--cinza);
+  box-shadow:0 8px 20px rgba(3,32,86,.28);
 }
 .roda-controles{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
-.roda-dica{
-  text-align:center;font-size:13px;font-weight:600;color:#52657f;margin:14px 0 0;
-}
+.roda-dica{text-align:center;font-size:13px;font-weight:600;color:#52657f;margin:14px 0 0}
 
 /* ═══════════ ANTES / DEPOIS ═══════════ */
 .antes-depois{display:grid;grid-template-columns:1fr;gap:18px;margin:26px 0}
@@ -348,9 +355,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 
 /* ═══════════ FAQ ═══════════ */
 .faq{margin-top:22px;display:grid;gap:12px}
-.faq details{
-  background:var(--branco);border-radius:18px;padding:18px 22px;box-shadow:var(--sombra);
-}
+.faq details{background:var(--branco);border-radius:18px;padding:18px 22px;box-shadow:var(--sombra)}
 .faq summary{
   cursor:pointer;font-weight:800;font-size:16px;color:var(--azul-escuro);
   list-style:none;display:flex;justify-content:space-between;gap:14px;
@@ -361,36 +366,48 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 .faq p{margin:12px 0 0;font-size:15px;color:#3c5375}
 
 /* ═══════════ CTA / FOOTER ═══════════ */
-.cta{background:var(--azul);color:var(--branco);text-align:center;padding:clamp(48px,8vw,88px) var(--pad)}
-.cta h2{color:var(--branco);font-size:clamp(26px,4.6vw,46px);margin:0 0 14px}
-.cta p{font-size:17px;margin:0 0 24px;font-weight:600}
+.cta{background:var(--azul);color:var(--branco);text-align:center;padding:clamp(44px,7vw,88px) var(--pad)}
+.cta h2{color:var(--branco);font-size:clamp(24px,4.4vw,46px);margin:0 0 14px}
+.cta p{font-size:16px;margin:0 0 24px;font-weight:600}
 .cta .btn{background:var(--branco);color:var(--azul)}
 .cta .btn:hover{background:var(--cinza)}
-.footer{background:var(--azul-escuro);color:var(--branco);padding:clamp(36px,6vw,64px) var(--pad)}
+.footer{background:var(--azul-escuro);color:var(--branco);padding:clamp(32px,5vw,64px) var(--pad)}
 .footer-grid{display:grid;grid-template-columns:1fr;gap:26px;max-width:1180px;margin:0 auto}
-.footer img{width:190px;height:auto;margin-bottom:14px}
+.footer img{width:170px;height:auto;margin-bottom:14px}
 .footer h3{font-size:17px;margin:0 0 10px}
 .footer p,.footer address{font-style:normal;font-size:15px;line-height:1.7;margin:0 0 6px;opacity:.95}
 .footer a{color:#ffd75e;text-decoration:none}
 .footer a:hover{text-decoration:underline}
 .footer-base{
-  max-width:1180px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);
+  max-width:1180px;margin:26px auto 0;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.18);
   font-size:13px;opacity:.85;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;
 }
+.footer-legal{
+  max-width:1180px;margin:12px auto 0;font-size:13px;line-height:1.6;
+}
+.footer-legal a{color:#ffd75e;text-decoration:none}
+.footer-legal a:hover{text-decoration:underline}
 
 /* ═══════════ BREAKPOINTS ═══════════ */
+@media (min-width:480px){
+  .topbar .btn-cta .txt{display:inline}
+}
+@media (max-width:420px){
+  .roda-palco{height:250px}
+  .roda{--r:230px;--iw:112px;--ih:84px}
+}
 @media (min-width:760px){
-  .grid-2{grid-template-columns:1fr 1fr;gap:28px}
   .antes-depois{grid-template-columns:1fr 1fr;gap:24px}
   .beneficios{grid-template-columns:repeat(3,1fr)}
   .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
-  .hero{min-height:78vh}
+  .hero{min-height:74vh}
   .roda-palco{height:380px}
   .roda{--r:440px;--iw:220px;--ih:165px}
   .menu-toggle{display:none}
   .menu-lista{
     position:static;display:flex;align-items:center;gap:6px;
-    padding:0;box-shadow:none;background:transparent;
+    padding:0;box-shadow:none;background:transparent;max-height:none;overflow:visible;
   }
   .menu-lista a{border:0;padding:10px 14px;border-radius:999px;font-size:14px}
   .menu-lista a:hover{background:var(--cinza)}
@@ -402,11 +419,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 
 /* ═══════════ ACESSIBILIDADE / MOVIMENTO ═══════════ */
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{
-    animation:none!important;
-    transition:none!important;
-  }
+  *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover{translate:none}
 }
 </style>
@@ -417,13 +430,13 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 <!-- ═══════════ MENU SUPERIOR ═══════════ -->
 <header class="topbar" role="banner" aria-label="Barra de navegação principal">
   <a href="https://sndlimp.com.br/" class="topbar-brand" aria-label="Página inicial SNDLimp">
-    <img src="img/logo_snd.webp" alt="SNDLimp — Limpeza Técnica de Placas Solares" width="210" height="60" fetchpriority="high">
+    <img src="img/logo_snd.webp" alt="SNDLimp — Limpeza Técnica de Placas Solares" width="210" height="60">
   </a>
 
   <nav class="menu-dropdown" aria-label="Menu de navegação">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-lista" data-menu-toggle>☰ Menu</button>
     <ul class="menu-lista" id="menu-lista" data-menu-lista>
-      <li><a href="#problema">O Problema</a></li>
+      <li><a href="https://sndlimp.com.br/">Início</a></li>
       <li><a href="folder_comercial.html">Nossa Proposta</a></li>
       <li><a href="#galeria">Galeria de Fotos</a></li>
       <li><a href="economia.html">Simulador</a></li>
@@ -433,7 +446,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   <a class="btn btn-cta"
      href="https://wa.me/555193762367?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20placas%20solares."
      target="_blank" rel="noopener" aria-label="Solicitar orçamento no WhatsApp">
-    💬 Solicite Orçamento
+    💬<span class="txt"> Solicite Orçamento</span>
   </a>
 </header>
 
@@ -441,10 +454,12 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" aria-labelledby="hero-titulo">
+    <img class="hero-bg" src="img/img_snd_1.webp" alt=""
+         fetchpriority="high" decoding="async">
     <div class="hero-inner">
       <h1 id="hero-titulo">Você <em>instalou placas fotovoltaicas</em> para gerar energia e economizar, certo?</h1>
       <p class="hero-sub">Poeira, fuligem e excrementos reduzem a captação. A SNDLimp devolve ao seu sistema o desempenho que ele já teve.</p>
-      
+
       <div class="hero-acoes">
         <a class="btn btn-claro" href="economia.html" target="_blank" rel="noopener noreferrer">
           📊 Estimar minha perda
@@ -517,29 +532,6 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
       </p>
     </div>
   </section>
-
-  <!-- ═══════════ O PROBLEMA ═══════════ Ocultado da página 
-  <section class="secao" id="problema" aria-labelledby="problema-titulo">
-    <div class="wrap">
-      <p class="eyebrow">Diagnóstico</p>
-      <h2 id="problema-titulo">📉 O prejuízo escondido na sua laje</h2>
-      <p class="lead">A sujeira não quebra o sistema: ela reduz a captação de forma silenciosa. Você continua pagando a mesma parcela do financiamento e recebendo menos energia por mês.</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <p style="margin:0 0 12px;font-weight:800;color:var(--azul-escuro)">O que reduz a geração</p>
-          <p class="muted" style="margin:0 0 14px">Poeira de estrada, fuligem industrial, excrementos de aves, poluição e resíduos de chuva formam uma película opaca sobre o vidro. O efeito é cumulativo e não desaparece com a chuva.</p>
-          <a class="btn" href="economia.html">📊 Simular minha perda</a>
-        </div>
-        <figure style="margin:0">
-          <img src="img/rendimentoplacas.webp"
-               alt="Gráfico de rendimento mostrando a queda de geração de placas solares com o acúmulo de sujeira"
-               style="width:100%;border-radius:var(--raio);box-shadow:var(--sombra)"
-               loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </div>
-  </section>  -->
 
   <!-- ═══════════ A SNDLIMP ENTRA AQUI ═══════════ -->
   <section class="secao secao-alt" aria-labelledby="solucao-titulo">
@@ -614,7 +606,7 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
         </details>
         <details>
           <summary>Quanto custa a limpeza de placas solares?</summary>
-          <p>O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 99603-3200, com fotos do sistema e a localização, e retornamos com a proposta.</p>
+          <p>O valor depende do número de módulos, da inclinação e do acesso ao telhado e do nível de sujeira acumulada. Por isso o orçamento é feito por avaliação, sem tabela fixa por placa. O contato é pelo WhatsApp (51) 9376-2367, com fotos do sistema e a localização, e retornamos com a proposta.</p>
         </details>
         <details>
           <summary>Quais cidades a SNDLimp atende?</summary>
@@ -642,13 +634,14 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
 <footer class="footer">
   <div class="footer-grid">
     <div>
-      <img src="img/logo_snd.webp" alt="SNDLimp" width="190" height="54" loading="lazy" decoding="async">
-      <h3>Limpeza Especializada em Placas Solares</h3><a href="https://sndlimp.com.br/privacidade.html/" 
+      <img src="img/logo_snd.webp" alt="SNDLimp" width="170" height="48" loading="lazy" decoding="async">
+      <h3>Limpeza Especializada em Placas Solares</h3>
+      <p>Atendimento no Vale do Sinos e Vale do Taquari/RS.</p>
     </div>
 
     <div>
       <h3>Contato</h3>
-      <p>📞 Samuel: <a href="tel:+555193762367">(51) 93762367</a></p>
+      <p>📞 <a href="tel:+555193762367">(51) 9376-2367</a></p>
       <p>🟢 <a href="https://wa.me/555193762367?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20placas%20solares." target="_blank" rel="noopener">WhatsApp — Solicitar orçamento</a></p>
       <p>📸 <a href="https://www.instagram.com/sndlimp/" target="_blank" rel="noopener">@sndlimp</a></p>
     </div>
@@ -668,6 +661,11 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
     <span>&copy; 2026 SNDLimp — Todos os direitos reservados.</span>
     <span><a href="https://sndlimp.com.br/blog/">📖 Blog técnico</a></span>
   </div>
+
+  <!-- E-E-A-T / LGPD — link estático, rastreável sem JS -->
+  <p class="footer-legal">
+    <a href="https://sndlimp.com.br/privacidade.html">Política de Privacidade e Tratamento de Dados (LGPD)</a>
+  </p>
 </footer>
 
 <script>
@@ -726,20 +724,16 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
     timer = setInterval(function(){
       giro -= 0.14;
       aplicar();
-    }, 50);
+    }, 60);
   }
 
   function pararAuto(){
     if(timer){ clearInterval(timer); timer = null; }
   }
 
-  function assumirControle(){
+  function girar(dir){
     auto = false;
     pararAuto();
-  }
-
-  function girar(dir){
-    assumirControle();
     giro += dir * passo;
     aplicar();
   }
@@ -747,18 +741,16 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   if(btnPrev) btnPrev.addEventListener('click', function(){ girar(1); });
   if(btnNext) btnNext.addEventListener('click', function(){ girar(-1); });
 
-  /* Teclado */
   palco.addEventListener('keydown', function(e){
     if(e.key === 'ArrowLeft'){ e.preventDefault(); girar(1); }
     if(e.key === 'ArrowRight'){ e.preventDefault(); girar(-1); }
   });
 
-  /* Arraste / swipe horizontal */
   var x0 = null, arrastando = false;
   palco.addEventListener('pointerdown', function(e){
     x0 = e.clientX;
     arrastando = true;
-    palco.setPointerCapture && palco.setPointerCapture(e.pointerId);
+    if(palco.setPointerCapture) palco.setPointerCapture(e.pointerId);
   });
   palco.addEventListener('pointermove', function(e){
     if(!arrastando || x0 === null) return;
@@ -766,7 +758,6 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
     if(Math.abs(dx) > 40){
       girar(dx > 0 ? 1 : -1);
       x0 = e.clientX;
-      assumirControle();
     }
   });
   function soltar(){ x0 = null; arrastando = false; }
@@ -774,7 +765,6 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   palco.addEventListener('pointercancel', soltar);
   palco.addEventListener('pointerleave', soltar);
 
-  /* Só gira quando a roda está em tela (economia de CPU/bateria) */
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entradas){
       visivel = entradas[0].isIntersecting;
@@ -789,8 +779,6 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
     if(document.hidden){ pararAuto(); } else { iniciarAuto(); }
   });
 
-  document.addEventListener('pointerdown', function(){ if(auto) return; }, { passive: true });
-
   if(reducao.addEventListener){
     reducao.addEventListener('change', function(){
       if(reducao.matches){ pararAuto(); } else { iniciarAuto(); }
@@ -800,6 +788,9 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   aplicar();
 })();
 </script>
+
+<!-- ═══════════ BLOCOS DINÂMICOS: cookies, GA4/GTM, proteção, política ═══════════ -->
+<script src="https://sndlimp.com.br/scripts/bloco-incluir.js" defer></script>
 
 </body>
 </html>
