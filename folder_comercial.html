@@ -179,31 +179,37 @@
     font-family: 'Montserrat', Arial, sans-serif;
     background: #dfe4ee;
     color: var(--texto);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    padding: 24px 12px;
+    line-height: 1.5;
   }
-  /* Cada "página" do folder: proporção 15 x 21 cm */
-  .folder-page {
+  /* Folder contínuo: uma única coluna, adaptativa (mobile e desktop) */
+  .folder {
     width: 100%;
-    max-width: 450px;
-    aspect-ratio: 15 / 21;
-    position: relative;
-    overflow: hidden;
+    max-width: 760px;
+    margin: 0 auto;
     background: #fff;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
-    display: flex;
-    flex-direction: column;
+    overflow: hidden;
+  }
+  .bloco {
+    position: relative;
+    padding: 40px 24px;
+  }
+  @media (min-width: 768px) {
+    .bloco { padding: 56px; }
   }
 
-  /* ── Página 1: capa ── */
+  /* ── Capa ── */
   .capa {
     background: url('img/folder1.webp') center / cover no-repeat;
     color: #fff;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    padding: 9% 9% 8%;
+    gap: 32px;
+  }
+  @media (min-width: 768px) {
+    .capa { min-height: 680px; }
   }
   .capa::before {
     content: "";
@@ -212,7 +218,7 @@
   }
   .capa > * { position: relative; }
   .capa h1 {
-    font-size: clamp(30px, 8.5vw, 42px);
+    font-size: clamp(32px, 7vw, 56px);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: .5px;
@@ -228,9 +234,8 @@
     color: var(--amarelo);
   }
 
-  /* ── Página 2: conteúdo ── */
+  /* ── Conteúdo ── */
   .conteudo {
-    padding: 8% 8% 6%;
     background: #fff;
   }
   .conteudo h2 {
@@ -324,7 +329,7 @@
   }
 
   .rodape {
-    margin-top: auto;
+    margin-top: 24px;
     border-top: 2px solid var(--azul);
     padding-top: 10px;
     font-size: 11.5px;
@@ -333,12 +338,24 @@
     color: #3a4560;
   }
   .rodape a { color: var(--azul); font-weight: 700; text-decoration: none; }
+
+  @media (min-width: 768px) {
+    .conteudo .intro { font-size: 17px; }
+    .legenda { font-size: 13px; }
+    .calc-box strong { font-size: 18px; }
+    .calc-box p { font-size: 15px; }
+    .cta h3 { font-size: 18px; }
+    .cta .telefone { font-size: 26px; }
+    .rodape { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- ═══════════ PÁGINA 1 — CAPA ═══════════ -->
-<section class="folder-page capa" aria-label="Capa do folder">
+<main class="folder">
+
+<!-- ═══════════ CAPA ═══════════ -->
+<section class="bloco capa" aria-label="Capa do folder">
   <h1>LIMPEZA DE<span>PLACAS SOLARES</span></h1>
   <div>
     <p class="local">Novo Hamburgo e Região</p>
@@ -347,22 +364,22 @@
   </div>
 </section>
 
-<!-- ═══════════ PÁGINA 2 — CONTEÚDO ═══════════ -->
-<section class="folder-page conteudo" aria-label="Conteúdo do folder">
+<!-- ═══════════ CONTEÚDO ═══════════ -->
+<section class="bloco conteudo" aria-label="Conteúdo do folder">
   <h2>Sua placa está gerando tudo o que deveria?</h2>
   <p class="intro">A sujeira acumulada reduz a captação e faz você perder dinheiro todos os meses.</p>
 
   <div class="antes-depois">
     <figure>
-      <img src="img/folder2.webp" alt="Placa solar antes/depois da limpeza profissional">
-      <span class="rotulo">Comercial</span>
+      <img src="img/folder2.webp" alt="Placa solar de sistema comercial após limpeza profissional">
+      <span class="rotulo">COMERCIAL</span>
     </figure>
     <figure>
-      <img src="img/folder3.webp" alt="Placa solar antes/depois da limpeza profissional">
-      <span class="rotulo depois">Residencial</span>
+      <img src="img/folder3.webp" alt="Placa solar de sistema residencial após limpeza profissional">
+      <span class="rotulo depois">RESIDENCIAL</span>
     </figure>
   </div>
-  <p class="legenda">Mesmo sistema, antes e depois da limpeza profissional</p>
+  <p class="legenda">Limpeza profissional em sistemas comerciais e residenciais</p>
 
   <a class="calc-box" href="https://sndlimp.com.br/economia.html">
     <strong>Calculadora de Energia Não Gerada</strong>
@@ -382,5 +399,6 @@
   </footer>
 </section>
 
+</main>
 </body>
 </html>
