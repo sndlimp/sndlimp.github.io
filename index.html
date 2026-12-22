@@ -325,11 +325,10 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   transform:translateZ(calc(var(--r) * -1)) rotateY(var(--giro));
 }
 .roda-item{
-  position:absolute;top:0;left:0;
-  width:var(--iw);height:var(--ih);
-  margin:calc(var(--ih) / -2) 0 0 calc(var(--iw) / -2);
+  position:absolute;top:50%;left:50%;
+  height:var(--h);margin:0;
+  margin-top:calc(var(--h) * -0.5);
   transform:rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r));
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .roda-item img{
   width:100%;height:100%;object-fit:cover;
@@ -490,43 +489,52 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
       <p class="lead">Registros reais de serviços executados nas usinas e residências atendidas no Vale do Sinos e no Vale do Taquari. Gire a roda para ver os detalhes.</p>
 
       <div class="roda-palco" data-roda tabindex="0" role="group" aria-label="Carrossel de fotos de limpeza de placas solares. Use as setas para navegar.">
-        <div class="roda" data-roda-anel style="--n:12">
-          <figure class="roda-item" style="--i:0">
-            <img src="img/Antes_PlacasSitio.webp" alt="Placas solares de sítio antes da limpeza, com sujeira acumulada" loading="lazy" decoding="async">
+                <div class="roda" data-roda-anel style="--n:11">
+
+          <figure class="roda-item p" style="--i:0">
+            <img src="img/carrossel-opt/carrossel_1-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
           </figure>
-          <figure class="roda-item" style="--i:1">
-            <img src="img/Depois_PlacasSitio.webp" alt="Mesmas placas solares do sítio após a limpeza técnica" loading="lazy" decoding="async">
+
+          <figure class="roda-item p" style="--i:1">
+            <img src="img/carrossel-opt/carrossel_3-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
           </figure>
-          <figure class="roda-item" style="--i:2">
-            <img src="img/Escova1.webp" alt="Escova profissional usada na limpeza de placas solares" loading="lazy" decoding="async">
+
+          <figure class="roda-item l" style="--i:2">
+            <img src="img/carrossel-opt/carrossel_5-400.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS">
           </figure>
-          <figure class="roda-item" style="--i:3">
-            <img src="img/limpeza5.webp" alt="Limpeza de módulo fotovoltaico em telhado residencial" loading="lazy" decoding="async">
+
+          <figure class="roda-item p" style="--i:3">
+            <img src="img/carrossel-opt/carrossel_7-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
           </figure>
-          <figure class="roda-item" style="--i:4">
-            <img src="img/limpeza6.webp" alt="Lavagem de placa solar com equipamento profissional" loading="lazy" decoding="async">
+
+          <figure class="roda-item p" style="--i:4">
+            <img src="img/carrossel-opt/carrossel_9-400.webp" alt="Limpeza de placas solares em instalação residencial em Gravataí/RS">
           </figure>
-          <figure class="roda-item" style="--i:5">
-            <img src="img/limpeza7.webp" alt="Serviço de limpeza de painel solar em execução" loading="lazy" decoding="async">
+
+          <figure class="roda-item p" style="--i:5">
+            <img src="img/carrossel-opt/carrossel_10-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
           </figure>
-          <figure class="roda-item" style="--i:6">
-            <img src="img/limpeza8.webp" alt="Detalhe da remoção de sujeira sobre o vidro do módulo solar" loading="lazy" decoding="async">
+
+          <figure class="roda-item p" style="--i:6">
+            <img src="img/carrossel-opt/carrossel_11-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
           </figure>
-          <figure class="roda-item" style="--i:7">
-            <img src="img/limpeza11.webp" alt="Placas solares limpas ao final do atendimento" loading="lazy" decoding="async">
+
+          <figure class="roda-item l" style="--i:7">
+            <img src="img/carrossel-opt/carrossel_12-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
           </figure>
-          <figure class="roda-item" style="--i:8">
-            <img src="img/LimPlacas_Samuel_996033200_baixo.webp" alt="Equipe SNDLimp durante limpeza de placas solares" loading="lazy" decoding="async">
+
+          <figure class="roda-item l" style="--i:8">
+            <img src="img/carrossel-opt/carrossel_15-400.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS">
           </figure>
-          <figure class="roda-item" style="--i:9">
-            <img src="img/ProcedimentosPlacas.webp" alt="Procedimentos técnicos aplicados na limpeza de placas solares" loading="lazy" decoding="async">
+
+          <figure class="roda-item l" style="--i:9">
+            <img src="img/carrossel-opt/carrossel_18-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
           </figure>
-          <figure class="roda-item" style="--i:10">
-            <img src="img/servico2.webp" alt="Módulos fotovoltaicos antes do serviço de limpeza" loading="lazy" decoding="async">
+
+          <figure class="roda-item l" style="--i:10">
+            <img src="img/carrossel-opt/carrossel_24-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
           </figure>
-          <figure class="roda-item" style="--i:11">
-            <img src="img/servico6.webp" alt="Usina fotovoltaica atendida pela SNDLimp após a limpeza" loading="lazy" decoding="async">
-          </figure>
+
         </div>
       </div>
 
