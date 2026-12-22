@@ -325,10 +325,11 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
   transform:translateZ(calc(var(--r) * -1)) rotateY(var(--giro));
 }
 .roda-item{
-  position:absolute;top:50%;left:50%;
-  height:var(--h);margin:0;
-  margin-top:calc(var(--h) * -0.5);
+  position:absolute;top:0;left:0;
+  width:var(--iw);height:var(--ih);
+  margin:calc(var(--ih) / -2) 0 0 calc(var(--iw) / -2);
   transform:rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r));
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
 .roda-item img{
   width:100%;height:100%;object-fit:cover;
@@ -489,50 +490,50 @@ h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
       <p class="lead">Registros reais de serviços executados nas usinas e residências atendidas no Vale do Sinos e no Vale do Taquari. Gire a roda para ver os detalhes.</p>
 
       <div class="roda-palco" data-roda tabindex="0" role="group" aria-label="Carrossel de fotos de limpeza de placas solares. Use as setas para navegar.">
-                <div class="roda" data-roda-anel style="--n:11">
+        <        <div class="roda" data-roda-anel style="--n:11">
 
-          <figure class="roda-item p" style="--i:0">
-            <img src="img/carrossel-opt/carrossel_1-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
+          <figure class="roda-item retrato" style="--i:0">
+            <img src="img/carrossel_1.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item p" style="--i:1">
-            <img src="img/carrossel-opt/carrossel_3-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
+          <figure class="roda-item retrato" style="--i:1">
+            <img src="img/carrossel_3.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item l" style="--i:2">
-            <img src="img/carrossel-opt/carrossel_5-400.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS">
+          <figure class="roda-item paisagem" style="--i:2">
+            <img src="img/carrossel_5.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item p" style="--i:3">
-            <img src="img/carrossel-opt/carrossel_7-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
+          <figure class="roda-item retrato" style="--i:3">
+            <img src="img/carrossel_7.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item p" style="--i:4">
-            <img src="img/carrossel-opt/carrossel_9-400.webp" alt="Limpeza de placas solares em instalação residencial em Gravataí/RS">
+          <figure class="roda-item retrato" style="--i:4">
+            <img src="img/carrossel_9.webp" alt="Limpeza de placas solares em instalação residencial em Gravataí/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item p" style="--i:5">
-            <img src="img/carrossel-opt/carrossel_10-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
+          <figure class="roda-item retrato" style="--i:5">
+            <img src="img/carrossel_10.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item p" style="--i:6">
-            <img src="img/carrossel-opt/carrossel_11-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
+          <figure class="roda-item retrato" style="--i:6">
+            <img src="img/carrossel_11.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item l" style="--i:7">
-            <img src="img/carrossel-opt/carrossel_12-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
+          <figure class="roda-item paisagem" style="--i:7">
+            <img src="img/carrossel_12.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item l" style="--i:8">
-            <img src="img/carrossel-opt/carrossel_15-400.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS">
+          <figure class="roda-item paisagem" style="--i:8">
+            <img src="img/carrossel_15.webp" alt="Limpeza de placas solares em instalação comercial em Campo Bom/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item l" style="--i:9">
-            <img src="img/carrossel-opt/carrossel_18-400.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS">
+          <figure class="roda-item paisagem" style="--i:9">
+            <img src="img/carrossel_18.webp" alt="Limpeza de placas solares em instalação comercial em São Leopoldo/RS" loading="lazy" decoding="async">
           </figure>
 
-          <figure class="roda-item l" style="--i:10">
-            <img src="img/carrossel-opt/carrossel_24-400.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS">
+          <figure class="roda-item paisagem" style="--i:10">
+            <img src="img/carrossel_24.webp" alt="Limpeza de placas solares em instalação residencial em Novo Hamburgo/RS" loading="lazy" decoding="async">
           </figure>
 
         </div>
